@@ -52,4 +52,16 @@ describe('SegmentedControl', () => {
     const transition = css.match(/\.seg\s*\{[^}]*transition:([^;]*);/)
     expect(transition?.[1]).toContain('transform')
   })
+
+  it('never grows past its container: the track stops at 100% and scrolls, the segments keep their width', () => {
+    // Four options on a 320px phone ran past the screen and pushed the page sideways.
+    const css = readFileSync('src/components/ui/SegmentedControl.module.css', 'utf8')
+    const wrap = css.match(/\.wrap\s*\{([^}]*)\}/)
+    expect(wrap?.[1]).toContain('max-width: 100%')
+    expect(wrap?.[1]).toContain('overflow-x: auto')
+    expect(wrap?.[1]).toContain('scrollbar-width: none')
+    const seg = css.match(/\.seg\s*\{([^}]*)\}/)
+    expect(seg?.[1]).toContain('flex-shrink: 0')
+    expect(seg?.[1]).toContain('white-space: nowrap')
+  })
 })

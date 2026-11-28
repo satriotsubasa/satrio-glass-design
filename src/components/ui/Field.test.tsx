@@ -1,3 +1,4 @@
+import { readFileSync } from 'node:fs'
 import { describe, it, expect } from 'vitest'
 import { render, screen } from '@testing-library/react'
 import { Field } from './Field'
@@ -48,5 +49,24 @@ describe('Field', () => {
       <Field label="Name" hint="your name" error="Required" htmlFor="n"><TextInput id="n" /></Field>,
     )
     expect(Array.from(container.querySelectorAll('p')).map((p) => p.textContent)).toEqual(['your name', 'Required'])
+  })
+
+  it('marks a required field with a CSS asterisk: the label keeps its own words, and a screen reader is not told "star"', () => {
+    render(<Field label="Name" htmlFor="n" required><TextInput id="n" aria-required /></Field>)
+    const label = screen.getByText('Name')
+    // Not written into the label: its text, and the control's name, are the words passed in.
+    expect(label).toHaveTextContent(/^Name$/)
+    expect(label.className).toContain('requiredLabel')
+    expect(screen.getByLabelText('Name')).toBeRequired()
+    const css = readFileSync('src/components/ui/Field.module.css', 'utf8')
+    const mark = css.match(/\.requiredLabel::after\s*\{([^}]*)\}/)
+    expect(mark?.[1]).toContain("content: ' *';")
+    // The empty text alternative.
+    expect(mark?.[1]).toContain("content: ' *' / '';")
+  })
+
+  it('draws no asterisk unless asked', () => {
+    render(<Field label="Name" htmlFor="n"><TextInput id="n" /></Field>)
+    expect(screen.getByText('Name').className).not.toContain('requiredLabel')
   })
 })
