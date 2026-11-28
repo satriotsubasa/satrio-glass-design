@@ -25,8 +25,18 @@ Headings come in two levels: `PageHeader` renders the page title as an `h1` (one
 No npm registry — installed as a git dependency, pinned to a tag:
 
 ```
-npm i github:satriotsubasa/satrio-glass-design#v1.9.0
+npm i github:satriotsubasa/satrio-glass-design#v1.10.0
 ```
+
+**Upgrading to 1.10:** one addition, one layout change that only shows where a control did not fit.
+
+- **`Field`** gains `required?: boolean`: an asterisk after the label, for a field the form's
+  submit button waits for. It is drawn by CSS with an empty text alternative, so the label's
+  text and the control's accessible name are unchanged. Set `aria-required` on the control
+  yourself, as with `aria-describedby`.
+- **`SegmentedControl`** no longer grows past its container. The track stops at 100% of the
+  space it is given and its segments scroll inside it (no scrollbar is drawn). Where the options
+  fit, nothing changes; where they did not, the control used to push the page sideways.
 
 **Upgrading to 1.9:** additive only.
 
