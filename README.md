@@ -25,8 +25,16 @@ Headings come in two levels: `PageHeader` renders the page title as an `h1` (one
 No npm registry — installed as a git dependency, pinned to a tag:
 
 ```
-npm i github:satriotsubasa/satrio-glass-design#v1.10.0
+npm i github:satriotsubasa/satrio-glass-design#v1.11.0
 ```
+
+**Upgrading to 1.11:** one visible change, no API change.
+
+- **`Button` (primary) and `Fab`**: the gradient under their white label now runs from
+  `--accent-fill` to a shade 12% darker. It used to run from a tint 18% toward white, which made
+  the light corner the hardest place to read the label (3.0 to 1 on the stock accent). The fill
+  is now the lightest thing under the text, so a brand whose `--accent-fill` passes against white
+  gets buttons that pass everywhere. Buttons look slightly deeper; nothing else moves.
 
 **Upgrading to 1.10:** one addition, one layout change that only shows where a control did not fit.
 
