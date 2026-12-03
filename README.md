@@ -25,8 +25,16 @@ Headings come in two levels: `PageHeader` renders the page title as an `h1` (one
 No npm registry — installed as a git dependency, pinned to a tag:
 
 ```
-npm i github:satriotsubasa/satrio-glass-design#v1.12.0
+npm i github:satriotsubasa/satrio-glass-design#v1.13.0
 ```
+
+**Upgrading to 1.13:** one visible change on touch screens, no API change.
+
+- **`SegmentedControl`**: on a touch screen each segment is at least 44px tall, the size a thumb
+  needs. It was 31px. With a mouse or trackpad it is unchanged.
+- **Releasing**: `npm run release -- <version> <notes file>` runs the checks, bumps the version,
+  the lock file and this README's install line, commits, tags and pushes.
+
 
 **Upgrading to 1.12:** one visible change, one new token, no API change.
 
