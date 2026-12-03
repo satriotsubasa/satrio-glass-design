@@ -25,8 +25,16 @@ Headings come in two levels: `PageHeader` renders the page title as an `h1` (one
 No npm registry — installed as a git dependency, pinned to a tag:
 
 ```
-npm i github:satriotsubasa/satrio-glass-design#v1.11.0
+npm i github:satriotsubasa/satrio-glass-design#v1.12.0
 ```
+
+**Upgrading to 1.12:** one visible change, one new token, no API change.
+
+- **`--accent-ink`**: the colour of accent text that sits on its own tint. `Chip` (accent),
+  `Button` (tonal), a selected `FilterChip` and a selected `ChipGroup` item now use it. In the
+  light theme it is the accent mixed 28% toward black, because the tint darkens the ground under
+  the text and the accent itself read at about 3.6 to 1 there. In the dark theme it is the accent,
+  unchanged. It follows whatever `--accent` a brand sets; a brand may also set it outright.
 
 **Upgrading to 1.11:** one visible change, no API change.
 
