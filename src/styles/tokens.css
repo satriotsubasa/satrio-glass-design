@@ -92,6 +92,9 @@
   --label-3: #9a877d;
   --separator: rgba(60, 40, 30, 0.12);
   --accent: #cf5410;       /* colored glyphs/text on glass */
+  /* Accent text on its OWN tint (an accent chip, a tonal button, a selected filter). The tint
+     darkens what is behind the text, so the accent itself falls short of 4.5 to 1 there. */
+  --accent-ink: color-mix(in srgb, var(--accent) 72%, black);
   --accent-fill: #d95b43;  /* solid accent behind white text (buttons/badges) */
   /* ONE negative colour. --danger and --expense were two reds 3 degrees of hue apart, both
      within 7 degrees of --accent-fill, so an over-budget bar and a healthy one read as one
@@ -211,6 +214,7 @@
   --label-3: #93837b;
   --separator: rgba(255, 255, 255, 0.12);
   --accent: #ffb4a5;
+  --accent-ink: var(--accent); /* already light on a dark tint */
   --accent-fill: #d95b43;
   --negative: #ff7a8a;     /* 7.0:1 on --surface; --danger and --expense alias it (see light) */
   --income: #4ade80;
