@@ -31,7 +31,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "test:watch": "vitest",
-    "lint": "tsc -b --noEmit"
+    "lint": "tsc -b --noEmit",
+    "release": "node scripts/release.mjs"
   },
   "peerDependencies": {
     "@phosphor-icons/react": "^2.1.0",
