@@ -25,8 +25,11 @@ Headings come in two levels: `PageHeader` renders the page title as an `h1` (one
 No npm registry — installed as a git dependency, pinned to a tag:
 
 ```
-npm i github:satriotsubasa/satrio-glass-design#v1.14.0
+npm i github:satriotsubasa/satrio-glass-design#v1.15.0
 ```
+
+The edge of a text field, select and search field reads `--control-border`, falling back to `--separator`. Nothing changes until an app sets the token; an app that wants its fields to have a more visible edge can now do so without touching other hairlines.
+
 
 Touch, focus and contrast fixes from an accessibility audit.
 
