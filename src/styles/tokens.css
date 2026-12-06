@@ -20,22 +20,24 @@
      the old absolute px values froze inherited leading at body's 22px for every rule that set a
      --fs-* size without its own line-height (182 of 328). */
   --app-font-scale: 1;
+  /* The ramp is in rem, so it also follows the browser's or phone's own text size. At the usual
+     16px root every step is the px figure named in the comments (15px body = 0.9375rem). */
   /* display: the ONE hero figure on a screen, on its own full-width line. 44px on a 48px line,
      following the viewport down to 32px on a narrow phone (10vw: 44px from 440px wide, 32px at
      320px) so a six-figure amount still fits its line. Scales with --app-font-scale like the
      rest of the ramp. */
-  --fs-display: clamp(calc(32px * var(--app-font-scale)), calc(10vw * var(--app-font-scale)), calc(44px * var(--app-font-scale)));
+  --fs-display: clamp(calc(2rem * var(--app-font-scale)), calc(10vw * var(--app-font-scale)), calc(2.75rem * var(--app-font-scale)));
   --lh-display: 1.09;
-  --fs-large-title: calc(30px * var(--app-font-scale)); --lh-large-title: 1.1;
-  --fs-title: calc(22px * var(--app-font-scale));       --lh-title: 1.25;
-  --fs-headline: calc(17px * var(--app-font-scale));    --lh-headline: 1.3;
-  --fs-body: calc(15px * var(--app-font-scale));        --lh-body: 1.47;
-  --fs-callout: calc(13px * var(--app-font-scale));     --lh-callout: 1.4;
-  --fs-caption: calc(12px * var(--app-font-scale));     --lh-caption: 1.35;
+  --fs-large-title: calc(1.875rem * var(--app-font-scale)); --lh-large-title: 1.1;
+  --fs-title: calc(1.375rem * var(--app-font-scale));       --lh-title: 1.25;
+  --fs-headline: calc(1.0625rem * var(--app-font-scale));    --lh-headline: 1.3;
+  --fs-body: calc(0.9375rem * var(--app-font-scale));        --lh-body: 1.47;
+  --fs-callout: calc(0.8125rem * var(--app-font-scale));     --lh-callout: 1.4;
+  --fs-caption: calc(0.75rem * var(--app-font-scale));     --lh-caption: 1.35;
   /* caption2 (11px): dock tab labels under the 26px icons — one step below caption so the
      icon+label stack clears the 64px pill at every fontScale. Leading tracks size inversely
      (Apple §15), so it sits between caption's 1.35 and a tighter floor. */
-  --fs-caption2: calc(11px * var(--app-font-scale));    --lh-caption2: 1.27;
+  --fs-caption2: calc(0.6875rem * var(--app-font-scale));    --lh-caption2: 1.27;
 
   /* ---- tracking ramp (Apple §15: tracking is size-specific — never one value for all sizes).
      em resolves against the already-scaled font-size, so no --app-font-scale multiply needed. */

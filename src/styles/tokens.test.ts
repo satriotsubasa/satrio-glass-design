@@ -439,11 +439,28 @@ describe('tokens.css — 1.6 additions', () => {
     }
   })
 
+  it('every type size is in rem, so it follows the system text size, and keeps its px value at a 16px root', () => {
+    const expected: Record<string, number> = {
+      '--fs-large-title': 30, '--fs-title': 22, '--fs-headline': 17, '--fs-body': 15,
+      '--fs-callout': 13, '--fs-caption': 12, '--fs-caption2': 11,
+    }
+    for (const [token, px] of Object.entries(expected)) {
+      const size = value(light, token) ?? ''
+      expect(size, token).not.toMatch(/\dpx/)
+      const rem = /^calc\(([\d.]+)rem \* var\(--app-font-scale\)\)$/.exec(size)
+      expect(rem, `${token}: ${size}`).not.toBeNull()
+      expect(Number(rem![1]) * 16).toBeCloseTo(px, 3)
+    }
+    expect(value(light, '--fs-display')).not.toMatch(/\dpx/)
+  })
+
   it('the display size runs from 32px to 44px and every bound scales with the font setting', () => {
     const display = value(light, '--fs-display') ?? ''
     expect(display.startsWith('clamp(')).toBe(true)
-    expect(display).toContain('calc(32px * var(--app-font-scale))')
-    expect(display).toContain('calc(44px * var(--app-font-scale))')
+    // RE-DERIVED 2026-12-07: the bounds are the same sizes written in rem (32px = 2rem, 44px =
+    // 2.75rem at a 16px root), so the ramp follows the system text size as well as the app's.
+    expect(display).toContain('calc(2rem * var(--app-font-scale))')
+    expect(display).toContain('calc(2.75rem * var(--app-font-scale))')
     expect(display.match(/var\(--app-font-scale\)/g)).toHaveLength(3)
     expect(Number(value(light, '--lh-display'))).toBeGreaterThan(1)
   })
