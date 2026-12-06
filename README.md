@@ -25,8 +25,18 @@ Headings come in two levels: `PageHeader` renders the page title as an `h1` (one
 No npm registry — installed as a git dependency, pinned to a tag:
 
 ```
-npm i github:satriotsubasa/satrio-glass-design#v1.13.0
+npm i github:satriotsubasa/satrio-glass-design#v1.14.0
 ```
+
+Touch, focus and contrast fixes from an accessibility audit.
+
+- Touch screens: Button (sm, md), FilterChip, ChipGroup, NumberStepper, the SearchField clear button and the ReorderList move buttons take a tap over at least 44px. What is drawn does not change.
+- Keyboard focus is the accent at full strength on every control. The faded 60% outline and the 22% shadow ring used alone are gone; text fields and selects add a 1.5px accent edge.
+- Tone chips (income, expense, warning) draw their text in a darker ink, as the accent chip does: new tokens --income-ink, --expense-ink, --warning-ink.
+- Sheets and the modal size themselves by the visible height (dvh). On a phone a sheet that ends in plain content clears the home indicator; a sheet with an action dock marks the dock with data-sheet-dock.
+- Menu: Tab closes the popover, it opens upward when there is no room below, it scrolls when taller than the screen, and the sheet form takes the arrow keys.
+- SegmentedControl draws its focus ring inside the segment, where the scrolling track cannot clip it. PillRail fades at its end. A long SettingRow description wraps.
+
 
 **Upgrading to 1.13:** one visible change on touch screens, no API change.
 
