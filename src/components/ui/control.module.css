@@ -10,7 +10,7 @@
   transition: border-color var(--dur-hover) var(--ease-hover), box-shadow var(--dur-hover) var(--ease-hover);
 }
 .control::placeholder { color: var(--label-3); }
-.control:focus-visible { outline: none; border-color: var(--accent);
+.control:focus-visible { outline: 1.5px solid var(--accent); outline-offset: -1.5px; border-color: var(--accent);
   box-shadow: var(--ring); }
 .invalid { border-color: var(--danger); }
 .mono { font-family: var(--font-numeric); font-variant-numeric: tabular-nums; }

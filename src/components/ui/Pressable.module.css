@@ -4,7 +4,7 @@
   -webkit-tap-highlight-color: transparent;
   transition: transform var(--dur-press) var(--ease-glass);
 }
-.pressable:focus-visible { outline: none; box-shadow: var(--ring); }
+.pressable:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 .pressable:disabled { opacity: 0.5; cursor: not-allowed; }
 .compact:active:not(:disabled) { transform: scale(0.97); }
 .large:active:not(:disabled) { transform: scale(0.98); }

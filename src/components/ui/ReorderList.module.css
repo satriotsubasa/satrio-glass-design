@@ -73,3 +73,12 @@
   touch-action: none;
 }
 .dragHandle:active { cursor: grabbing; }
+
+/* The pair of move buttons is 32px each with no gap. On a touch screen each grows its tap area
+   away from the other, to 44px, so neither takes the other's taps. */
+@media (pointer: coarse) {
+  .moveBtn { position: relative; }
+  .moveBtn::after { content: ''; position: absolute; inset: 0; }
+  .moveBtn:first-child::after { top: -12px; }
+  .moveBtn:last-child::after { bottom: -12px; }
+}

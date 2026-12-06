@@ -75,6 +75,7 @@ button.row:disabled {
 .description {
   font-size: var(--fs-caption);
   color: var(--label-2);
+  overflow-wrap: anywhere;
 }
 
 .chevron {

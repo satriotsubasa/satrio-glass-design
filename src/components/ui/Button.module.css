@@ -54,3 +54,11 @@
 }
 
 .srOnly { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* The small and default sizes are 34 and 42px tall. On a touch screen the area that takes the
+   tap is at least 44px each way, centred on the button, which looks the same. */
+@media (pointer: coarse) {
+  .sm, .md { position: relative; }
+  .sm::after, .md::after { content: ''; position: absolute; top: 50%; left: 50%;
+    width: max(100%, var(--tap-min)); height: max(100%, var(--tap-min)); transform: translate(-50%, -50%); }
+}

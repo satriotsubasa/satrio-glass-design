@@ -128,6 +128,28 @@ describe('Menu on a wide screen: a popover by its trigger', () => {
   })
 })
 
+describe('Menu and the keyboard', () => {
+  it('Tab closes the popover, so it is not left open over the control focus moved to', () => {
+    setWide(true)
+    render(<Harness />)
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
+    expect(screen.getByRole('menu')).toBeTruthy()
+    fireEvent.keyDown(document, { key: 'Tab' })
+    expect(screen.queryByRole('menu')).toBeNull()
+  })
+
+  it('the arrow keys move through the items in the sheet form too', () => {
+    setWide(false)
+    render(<Harness />)
+    fireEvent.click(screen.getByRole('button', { name: 'More' }))
+    const menu = screen.getByRole('menu')
+    fireEvent.keyDown(menu, { key: 'End' })
+    expect(document.activeElement?.textContent).toBe('Delete')
+    fireEvent.keyDown(menu, { key: 'ArrowDown' })
+    expect(document.activeElement?.textContent).toBe('Edit')
+  })
+})
+
 describe('Menu styles', () => {
   const css = readFileSync('src/components/ui/Menu.module.css', 'utf8')
   it('the popover is floating chrome on the popover layer, with the menu elevation', () => {

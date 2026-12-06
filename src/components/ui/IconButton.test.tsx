@@ -110,7 +110,8 @@ describe('Pressable', () => {
     expect(source).toMatch(/\.pressable\s*\{[^}]*background:\s*none[^}]*font:\s*inherit[^}]*color:\s*inherit/)
     expect(source).toMatch(/\.compact:active:not\(:disabled\)\s*\{\s*transform:\s*scale\(0\.97\)/)
     expect(source).toMatch(/\.large:active:not\(:disabled\)\s*\{\s*transform:\s*scale\(0\.98\)/)
-    expect(source).toMatch(/\.pressable:focus-visible\s*\{[^}]*box-shadow:\s*var\(--ring\)/)
+    // RE-DERIVED 2026-12-06: the 22% shadow ring measured under 3 to 1; focus is the full accent outline.
+    expect(source).toMatch(/\.pressable:focus-visible\s*\{\s*outline:\s*2px solid var\(--accent\)/)
     render(<Pressable press="none">Row</Pressable>)
     expect(screen.getByRole('button').className).not.toMatch(/compact|large/)
   })

@@ -24,7 +24,7 @@
   transform: scale(0.97);
 }
 .chip:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 @media (hover: hover) {
@@ -36,4 +36,11 @@
 .active {
   background: color-mix(in srgb, var(--accent) 18%, transparent);
   color: var(--accent-ink, var(--accent));
+}
+
+/* A chip is about 32px tall. On a touch screen the area that takes the tap is 44px, drawn by a
+   pseudo-element so the chip looks the same. */
+@media (pointer: coarse) {
+  .chip { position: relative; }
+  .chip::after { content: ''; position: absolute; inset: -7px 0; }
 }

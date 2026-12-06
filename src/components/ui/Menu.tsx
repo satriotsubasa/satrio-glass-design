@@ -11,6 +11,23 @@ function prefersPopover(): boolean {
   return typeof window !== 'undefined' && typeof window.matchMedia === 'function' && window.matchMedia(POPOVER_QUERY).matches
 }
 
+const ITEMS = '[role="menuitem"]:not(:disabled)'
+
+/** Arrow keys, Home and End move through a menu's items, in the popover and the sheet alike. */
+function moveByKey(event: { key: string; preventDefault: () => void }, menu: HTMLElement | null) {
+  if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'Home' && event.key !== 'End') return
+  const list = Array.from(menu?.querySelectorAll<HTMLElement>(ITEMS) ?? [])
+  if (list.length === 0) return
+  event.preventDefault()
+  const current = list.indexOf(document.activeElement as HTMLElement)
+  const next =
+    event.key === 'Home' ? 0
+    : event.key === 'End' ? list.length - 1
+    : event.key === 'ArrowDown' ? (current + 1) % list.length
+    : (current - 1 + list.length) % list.length
+  list[next].focus()
+}
+
 const MenuContext = createContext<{ close: () => void }>({ close: () => {} })
 
 export interface MenuProps {
@@ -62,8 +79,12 @@ export function Menu({ open, onOpenChange, title, anchorRef, children }: MenuPro
   useEffect(() => {
     if (!showPopover) return
     const panel = panelRef.current
-    const items = () => Array.from(panel?.querySelectorAll<HTMLElement>('[role="menuitem"]:not(:disabled)') ?? [])
-    items()[0]?.focus()
+    panel?.querySelector<HTMLElement>(ITEMS)?.focus()
+    // No room below the trigger: open above it.
+    const anchorRect = anchorRef?.current?.getBoundingClientRect()
+    if (panel && anchorRect && panel.getBoundingClientRect().bottom > window.innerHeight - 8) {
+      setPosition((at) => at && { ...at, top: Math.max(8, anchorRect.top - 6 - panel.offsetHeight) })
+    }
 
     const finish = () => {
       onOpenChange(false)
@@ -75,17 +96,13 @@ export function Menu({ open, onOpenChange, title, anchorRef, children }: MenuPro
         finish()
         return
       }
-      if (event.key !== 'ArrowDown' && event.key !== 'ArrowUp' && event.key !== 'Home' && event.key !== 'End') return
-      const list = items()
-      if (list.length === 0) return
-      event.preventDefault()
-      const current = list.indexOf(document.activeElement as HTMLElement)
-      const next =
-        event.key === 'Home' ? 0
-        : event.key === 'End' ? list.length - 1
-        : event.key === 'ArrowDown' ? (current + 1) % list.length
-        : (current - 1 + list.length) % list.length
-      list[next].focus()
+      // Focus is leaving for the next control on the page: a menu left open behind it would
+      // cover what the user is now on.
+      if (event.key === 'Tab') {
+        onOpenChange(false)
+        return
+      }
+      moveByKey(event, panel)
     }
     const onPointerDown = (event: PointerEvent | MouseEvent) => {
       const target = event.target as Node
@@ -124,7 +141,7 @@ export function Menu({ open, onOpenChange, title, anchorRef, children }: MenuPro
   return (
     <Sheet open={open} onClose={close} title={title}>
       <MenuContext.Provider value={{ close }}>
-        <div role="menu" aria-label={title} className={styles.list}>
+        <div role="menu" aria-label={title} className={styles.list} onKeyDown={(event) => moveByKey(event, event.currentTarget)}>
           {children}
         </div>
       </MenuContext.Provider>

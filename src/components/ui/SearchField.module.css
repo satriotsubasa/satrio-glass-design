@@ -34,7 +34,8 @@
 }
 
 .input:focus-visible {
-  outline: none;
+  outline: 1.5px solid var(--accent);
+  outline-offset: -1.5px;
   border-color: var(--accent);
   box-shadow: var(--ring);
 }
@@ -67,6 +68,11 @@
 }
 
 .clear:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* The clear button is 28px to look at, 44px to hit on a touch screen. */
+@media (pointer: coarse) {
+  .clear::after { content: ''; position: absolute; inset: -8px; }
 }

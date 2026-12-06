@@ -5,7 +5,7 @@
 .backdrop[data-state="open"] { animation: fadeIn var(--dur-enter) var(--ease-glass); }
 .backdrop[data-state="closed"] { animation: fadeOut var(--dur-exit) var(--ease-glass); }
 .modal { position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); z-index: calc(var(--z-dialog) + 1);
-  width: min(420px, calc(100vw - 32px)); max-height: 85vh; overflow-y: auto;
+  width: min(420px, calc(100vw - 32px)); max-height: 85vh; max-height: 85dvh; overflow-y: auto;
   border-radius: var(--radius-card); padding: var(--space-3); color: var(--label);
   /* sheet tier — the modal is the same modal-layer material as the Sheet (its >640px sibling) */
   background: var(--menu-bg); backdrop-filter: blur(var(--blur-sheet)) saturate(150%); -webkit-backdrop-filter: blur(var(--blur-sheet)) saturate(150%);

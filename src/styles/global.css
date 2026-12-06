@@ -237,7 +237,7 @@ body::before {
 .icon-shape--flower { clip-path: url(#icon-shape-flower); }
 
 :focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 

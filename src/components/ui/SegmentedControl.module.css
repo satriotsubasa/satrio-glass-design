@@ -49,3 +49,5 @@
 .disabled { opacity: 0.5; }
 .seg:disabled { cursor: not-allowed; }
 .seg:disabled:active { transform: none; }
+
+.seg:focus-visible { outline-offset: -2px; }

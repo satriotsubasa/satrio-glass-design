@@ -4,7 +4,7 @@
   transition: border-color var(--dur-hover) var(--ease-hover), box-shadow var(--dur-hover) var(--ease-hover),
     transform var(--dur-press) var(--ease-glass); }
 .trigger[data-placeholder] { color: var(--label-3); }
-.trigger:focus-visible { outline: none; border-color: var(--accent); box-shadow: var(--ring); }
+.trigger:focus-visible { outline: 1.5px solid var(--accent); outline-offset: -1.5px; border-color: var(--accent); box-shadow: var(--ring); }
 /* 0.98 (large tier): the trigger is a full-width 44px surface — 0.97 over-shrinks at this width. */
 .trigger:active { transform: scale(0.98); }
 /* Disabled state (matches Toggle.module.css). Radix sets the native disabled attribute. */

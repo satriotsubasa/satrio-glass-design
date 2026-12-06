@@ -38,7 +38,7 @@
 }
 
 .button:focus-visible {
-  outline: 2px solid color-mix(in srgb, var(--accent) 60%, transparent);
+  outline: 2px solid var(--accent);
   outline-offset: 2px;
 }
 
@@ -66,4 +66,10 @@
   letter-spacing: var(--tracking-eyebrow);
   text-transform: uppercase;
   color: var(--label-3);
+}
+
+/* 32px to look at, 44px to hit on a touch screen. */
+@media (pointer: coarse) {
+  .button { position: relative; }
+  .button::after { content: ''; position: absolute; inset: -6px; }
 }

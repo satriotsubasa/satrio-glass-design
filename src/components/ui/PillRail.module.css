@@ -9,6 +9,8 @@
   margin-inline: calc(-1 * var(--space-2));
   -ms-overflow-style: none;
   scrollbar-width: none;
+  mask-image: linear-gradient(to right, black calc(100% - var(--space-2)), transparent);
+  -webkit-mask-image: linear-gradient(to right, black calc(100% - var(--space-2)), transparent);
 }
 .rail::-webkit-scrollbar {
   display: none;
