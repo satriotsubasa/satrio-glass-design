@@ -62,3 +62,9 @@ describe('a tone chip', () => {
     }
   })
 })
+
+describe('the edge of a field', () => {
+  it.each(['control', 'Select', 'SearchField'])('%s can be re-pointed by an app, and is the separator when it is not', (file) => {
+    expect(css(`${file}.module.css`)).toContain('border: 0.5px solid var(--control-border, var(--separator))')
+  })
+})

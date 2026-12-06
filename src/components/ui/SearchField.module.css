@@ -23,7 +23,7 @@
   font-size: max(16px, var(--fs-body));
   color: var(--label);
   background: var(--surface);
-  border: 0.5px solid var(--separator);
+  border: 0.5px solid var(--control-border, var(--separator));
   border-radius: var(--radius-control);
   padding: 0 40px 0 36px;
   transition: border-color var(--dur-hover) var(--ease-hover), box-shadow var(--dur-hover) var(--ease-hover);
