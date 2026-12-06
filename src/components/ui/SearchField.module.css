@@ -52,7 +52,7 @@
   background: none;
   color: var(--label-3);
   cursor: pointer;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   transition: transform var(--dur-press) var(--ease-glass);
 }
 

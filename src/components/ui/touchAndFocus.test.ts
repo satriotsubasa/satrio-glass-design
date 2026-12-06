@@ -68,3 +68,13 @@ describe('the edge of a field', () => {
     expect(css(`${file}.module.css`)).toContain('border: 0.5px solid var(--control-border, var(--separator))')
   })
 })
+
+describe('a pill', () => {
+  it('takes its radius from the token, never a typed 999px', () => {
+    const { readdirSync } = require('node:fs') as typeof import('node:fs')
+    const typed = readdirSync(__dirname)
+      .filter((file) => file.endsWith('.css') && file !== 'ProgressBar.module.css') // its end-cap geometry is written against 999px
+      .filter((file) => /border(-[a-z]+)*-radius:\s*999px/.test(css(file)))
+    expect(typed).toEqual([])
+  })
+})

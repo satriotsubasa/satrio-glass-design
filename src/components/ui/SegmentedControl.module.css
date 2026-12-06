@@ -10,7 +10,7 @@
    wider than the screen and pushed the whole page sideways; the track now stops at 100% and its
    segments scroll inside it (no scrollbar is drawn, a focused segment scrolls into view by
    itself). Where the options fit, which is nearly everywhere, nothing changes. */
-.wrap { display: inline-flex; gap: 2px; padding: 3px; border-radius: 999px;
+.wrap { display: inline-flex; gap: 2px; padding: 3px; border-radius: var(--radius-pill);
   max-width: 100%; overflow-x: auto; scrollbar-width: none;
   background: var(--surface-2);
   border: 0.5px solid var(--separator);
@@ -25,7 +25,7 @@
 .wrap::-webkit-scrollbar { display: none; }
 /* A segment keeps its width and its label on one line; the track scrolls, the segments do not squash. */
 .seg { flex-shrink: 0; white-space: nowrap; border: none; background: transparent; cursor: pointer; font: inherit; font-weight: 600; color: var(--label-2);
-  font-size: var(--fs-callout); padding: 6px 14px; border-radius: 999px;
+  font-size: var(--fs-callout); padding: 6px 14px; border-radius: var(--radius-pill);
   transition: background var(--dur-hover) var(--ease-hover), color var(--dur-hover) var(--ease-hover),
     transform var(--dur-press) var(--ease-glass); }
 .seg:active { transform: scale(0.97); }

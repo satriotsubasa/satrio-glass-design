@@ -38,8 +38,8 @@
    rule below. */
 .close { position: absolute; top: 12px; right: 12px; width: 44px; height: 44px; padding: 0; border: 0;
   background: none; color: var(--label-2); cursor: pointer; display: grid; place-items: center;
-  border-radius: 999px; touch-action: manipulation; }
-.close::before { content: ''; position: absolute; inset: 7px; border-radius: 999px;
+  border-radius: var(--radius-pill); touch-action: manipulation; }
+.close::before { content: ''; position: absolute; inset: 7px; border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--label) 8%, transparent); }
 .close > * { position: relative; }
 .close:active { transform: scale(0.94); }

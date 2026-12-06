@@ -9,7 +9,7 @@
   font: inherit;
   font-weight: 600;
   white-space: nowrap;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   font-size: var(--fs-callout);
   padding: 6px 14px;
   background: color-mix(in srgb, var(--label) 10%, transparent);
@@ -43,7 +43,7 @@
 .dot {
   width: 8px;
   height: 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   flex-shrink: 0;
 }
 

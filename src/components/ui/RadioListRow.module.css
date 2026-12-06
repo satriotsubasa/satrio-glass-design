@@ -39,7 +39,7 @@
   justify-content: center;
   width: 20px;
   height: 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   border: 1.5px solid var(--label-3);
   transition: border-color var(--dur-hover) var(--ease-hover);
 }
@@ -50,7 +50,7 @@
 .dotInner {
   width: 10px;
   height: 10px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--accent-fill);
   opacity: 0;
   transform: scale(0.5);

@@ -3,7 +3,7 @@
   align-items: center;
   gap: 6px;
   padding: 4px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--label) 6%, transparent);
 }
 
@@ -14,7 +14,7 @@
   width: 32px;
   height: 32px;
   border: none;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   cursor: pointer;
   color: var(--label);
   background: color-mix(in srgb, var(--label) 8%, transparent);
