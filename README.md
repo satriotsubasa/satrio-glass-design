@@ -25,8 +25,11 @@ Headings come in two levels: `PageHeader` renders the page title as an `h1` (one
 No npm registry — installed as a git dependency, pinned to a tag:
 
 ```
-npm i github:satriotsubasa/satrio-glass-design#v1.16.0
+npm i github:satriotsubasa/satrio-glass-design#v1.17.0
 ```
+
+Type sizes are written in rem instead of px. At a 16px root every step is the size it was (body 15px, callout 13px, caption 12px); at a larger browser or phone text size the whole ramp grows with it. Spacing tokens are unchanged.
+
 
 A pill takes its radius from `--radius-pill` everywhere in the kit; 999px was typed in about twenty rules. Nothing looks different.
 
